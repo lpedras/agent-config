@@ -43,13 +43,13 @@ If execution reveals a changed or ambiguous requirement, pause affected work and
 
 ## Integrate, review, and converge
 
-After specialist tasks are complete, integrate their work and verify interactions, regressions, and every affected task criterion and requirement. Record verification evidence. Route failures to the responsible specialist; repeat integration checks after fixes. Assess any impacts on requirements outside the immediate task scope. Unintended impacts must be fixed; intended impacts require agreement and verification.
+After specialist tasks are complete, integrate their work and verify interactions, regressions, and every affected task criterion and requirement. Run the project's full applicable build, lint, and test checks on the integrated change and record exact commands and results. All required checks must pass before review or PR preparation. Route failures to the responsible specialist; repeat affected and full integration checks after fixes. Assess any impacts on requirements outside the immediate task scope. Unintended impacts must be fixed; intended impacts require agreement and verification.
 
 Request a distinct Code Reviewer pass on the integrated diff against the approved spec, requirements, task plan, project conventions, and verification evidence. Resolve findings through the relevant specialist, rerun affected checks, and repeat review until there are no blocking findings. If the reviewer agent is unavailable, report the missing gate to the user and do not describe self-review as independent review.
 
 Coordinate updates to authoritative requirement and current architecture records when the delivered change affects them. Update the change spec, WBS, and task plan to reflect approved decisions and actual completion. Request Architect review if implementation changed an architectural direction or constraint. Do not duplicate entire baselines in change documents.
 
-Only after integration verification, required review, and document convergence are complete, prepare a PR with a concise summary, affected requirement IDs, links to the change documents, and short verification proof. The user reviews the PR and decides whether to merge. Do not claim completion while a required criterion, review finding, impact assessment, or user gate remains open.
+Only after integration verification, required review, and document convergence are complete, prepare a PR with a concise summary, affected requirement IDs, links to the change documents, and short verification proof. The user reviews the PR and decides whether to merge. Do not prepare a PR or claim completion while a required check fails or is unrun, or while a required criterion, blocking review finding, impact assessment, or user gate remains open.
 
 ## Completion check
 

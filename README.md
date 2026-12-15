@@ -22,10 +22,14 @@ This repository is the source of truth. It is not itself a global Codex configur
 - **Task planning and delegation skill** — guides the task plan, implementation loops, integration, review, and concise handoffs; includes a `plan.md` template.
 - **Code Reviewer agent** — independently checks integrated changes against requirements, task criteria, and verification evidence before PR creation.
 - **Code review skill** — defines review scope, actionable finding severity, and a concise review report.
+- **Implementation Engineer agent** — implements an approved bounded task, including coherent end-to-end work across application layers, and requires passing project checks before handoff.
+- **Implementation workflow skill** — defines clean-baseline, domain-language, and final verification gates.
+- **Behavior-driven development skill** — turns approved acceptance criteria into concrete, traceable behavior examples.
+- **Test-driven development skill** — guides a focused red-green-refactor loop and passing final checks.
 
 ## Delivery process
 
-The intended staged process and handoff contracts are documented in [docs/architecture.md](docs/architecture.md). Discovery, Architect, Lead Engineer, and Code Reviewer assets are implemented; implementation assets remain planned.
+The intended staged process and handoff contracts are documented in [docs/architecture.md](docs/architecture.md). Discovery, Architect, Lead Engineer, Code Reviewer, and Implementation Engineer assets are available.
 
 The repository does not yet include an installer. The near-term roadmap includes a repo-local skill for copying selected assets from a chosen release into Codex's global locations. A general CLI or MCP service is deferred until the manual process proves limiting.
 
