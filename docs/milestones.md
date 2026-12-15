@@ -7,7 +7,7 @@ This is the working roadmap for the repository. Releases are versioned as whole-
 - [ ] Create the stage agents and skills needed for the agreed delivery process:
   - [x] Architect agent and architecture-planning skill with a concise WBS handoff.
   - [x] Lead Engineer agent and task-planning/delegation skill with a concise plan template.
-  - [ ] Code Reviewer agent and review skill.
+  - [x] Code Reviewer agent and review skill.
   - [ ] A generic implementation agent/skill that performs task-scoped implement/verify loops; add technology-specific specialists when real projects establish their needs.
 - [ ] Add a single-prompt workflow trigger that runs the stages seamlessly while pausing for the agreed human decisions and handoffs.
 - [ ] Use the complete staged process on a real project or meaningful change; refine its handoffs and safeguards from observed use.
