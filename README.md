@@ -18,10 +18,12 @@ This repository is the source of truth. It is not itself a global Codex configur
 - **Requirements discovery skill** — provides the discovery process, requirements-quality guidance, system/component traceability rules, and a standardized handoff template.
 - **Architect agent** — reviews approved requirements, records consequential design decisions, and creates a verification-aware, requirement-linked WBS.
 - **Architecture planning skill** — guides the Architect analysis and WBS handoff; includes a concise WBS template.
+- **Lead Engineer agent** — derives and coordinates incremental implementation tasks, verifies integration, and prepares reviewed changes for human PR review.
+- **Task planning and delegation skill** — guides the task plan, implementation loops, integration, review, and concise handoffs; includes a `plan.md` template.
 
 ## Delivery process
 
-The intended staged process and handoff contracts are documented in [docs/architecture.md](docs/architecture.md). Discovery is implemented; Architect, Lead Engineer, and Code Reviewer assets are planned for later milestones.
+The intended staged process and handoff contracts are documented in [docs/architecture.md](docs/architecture.md). Discovery, Architect, and Lead Engineer assets are implemented; Code Reviewer and implementation assets remain planned.
 
 The repository does not yet include an installer. The near-term roadmap includes a repo-local skill for copying selected assets from a chosen release into Codex's global locations. A general CLI or MCP service is deferred until the manual process proves limiting.
 

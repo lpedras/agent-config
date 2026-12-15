@@ -4,7 +4,7 @@
 
 This document describes the staged agent process intended for small-team and solo development with Codex. Stages have distinct responsibilities and concise handoffs. The process keeps product decisions and acceptance human-reviewable while allowing agents to plan, implement, and verify bounded work.
 
-The flow is a target working method, not an automatic orchestration system. The user manually starts or delegates each stage. The Architect agent and architecture-planning skill are available; Lead Engineer, Code Reviewer, implementation assets, and the single-prompt trigger remain planned.
+The flow is a target working method, not an automatic orchestration system. The user manually starts or delegates each stage. Discovery, Architect, and Lead Engineer agents and skills are available; Code Reviewer, implementation assets, and the single-prompt trigger remain planned.
 
 ## Flow
 
