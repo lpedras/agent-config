@@ -2,10 +2,21 @@
 
 This is the working roadmap for the repository. Releases are versioned as whole-repository Git tags; a tag identifies one complete snapshot of the assets.
 
+## Next workflow assets
+
+- [ ] Create the stage agents and skills needed for the agreed delivery process:
+  - [x] Architect agent and architecture-planning skill with a concise WBS handoff.
+  - [ ] Lead Engineer agent and task-planning/delegation skill.
+  - [ ] Code Reviewer agent and review skill.
+  - [ ] A generic implementation agent/skill that performs task-scoped implement/verify loops; add technology-specific specialists when real projects establish their needs.
+- [ ] Add a single-prompt workflow trigger that runs the stages seamlessly while pausing for the agreed human decisions and handoffs.
+- [ ] Use the complete staged process on a real project or meaningful change; refine its handoffs and safeguards from observed use.
+
 ## First usable slice
 
 - [x] Add maintainer guidance and a concise repository overview.
 - [x] Add the initial Codex Discovery agent and requirements-discovery skill.
+- [x] Standardize discovery handoffs with a template and system/component requirements traceability guidance.
 - [ ] Create a repo-local install skill that copies selected assets from a chosen repository tag into Codex's global locations.
   - Inspect the destination before copying.
   - Do not overwrite existing files unless the user explicitly chooses to.
@@ -20,7 +31,6 @@ This is the working roadmap for the repository. Releases are versioned as whole-
 
 ## Expand the agent and skill library
 
-- [ ] Add an Architect agent when a real handoff needs architecture analysis and a requirement-linked work breakdown structure.
 - [ ] Add other generic agents and skills as concrete project needs emerge.
 - [ ] Add stack-specific skills and agents when real projects need them; C#/.NET is a likely first profile, but defer its structure until there is an actual use case.
 - [ ] Decide how stack-specific collections are described and installed into project-local Codex locations.

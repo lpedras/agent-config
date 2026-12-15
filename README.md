@@ -15,14 +15,21 @@ This repository is the source of truth. It is not itself a global Codex configur
 ## Current assets
 
 - **Discovery agent** — leads requirements discovery for a new project or meaningful change.
-- **Requirements discovery skill** — provides the detailed questioning, requirements review, glossary, assumptions, open items, and handoff process.
+- **Requirements discovery skill** — provides the discovery process, requirements-quality guidance, system/component traceability rules, and a standardized handoff template.
+- **Architect agent** — reviews approved requirements, records consequential design decisions, and creates a verification-aware, requirement-linked WBS.
+- **Architecture planning skill** — guides the Architect analysis and WBS handoff; includes a concise WBS template.
+
+## Delivery process
+
+The intended staged process and handoff contracts are documented in [docs/architecture.md](docs/architecture.md). Discovery is implemented; Architect, Lead Engineer, and Code Reviewer assets are planned for later milestones.
 
 The repository does not yet include an installer. The near-term roadmap includes a repo-local skill for copying selected assets from a chosen release into Codex's global locations. A general CLI or MCP service is deferred until the manual process proves limiting.
 
 ## Repository layout
 
 - `agents/codex/` — Codex-native custom agent definitions.
-- `skills/` — reusable skill folders, each with a `SKILL.md` entry point.
+- `skills/` — reusable skill folders, each with a `SKILL.md` entry point and any supporting templates.
+- `docs/architecture.md` — staged agent delivery process, handoffs, iteration loop, and project artifact layout.
 - `docs/milestones.md` — planned next steps and deferred capabilities.
 
 Stack-specific profiles, automated eval infrastructure, and additional agent platforms are intentionally deferred until supported by concrete use cases.
