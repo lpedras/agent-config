@@ -4,7 +4,7 @@ This is the working roadmap for the repository. Releases are versioned as whole-
 
 ## Next workflow assets
 
-- [ ] Create the stage agents and skills needed for the agreed delivery process:
+- [x] Create the stage agents and skills needed for the agreed delivery process:
   - [x] Architect agent and architecture-planning skill with a concise WBS handoff.
   - [x] Lead Engineer agent and task-planning/delegation skill with a concise plan template.
   - [x] Code Reviewer agent and review skill.
