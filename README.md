@@ -32,12 +32,13 @@ This repository is the source of truth. It is not itself a global Codex configur
 
 The intended staged process and handoff contracts are documented in [docs/architecture.md](docs/architecture.md). The [delivery process skill](skills/run-delivery-process/SKILL.md) coordinates the Discovery, Architect, Lead Engineer, Implementation Engineer, and Code Reviewer agents through Codex subagents.
 
-The repository does not yet include an installer. The near-term roadmap includes a repo-local skill for copying selected assets from a chosen release into Codex's global locations. A general CLI or MCP service is deferred until the manual process proves limiting.
+The repository includes a repo-local installer skill at `.agents/skills/install-assets/`. It copies selected assets from the current checkout to Codex user-wide or project-local locations and checks for existing destinations before overwriting. It is maintainer tooling, not part of the installable asset catalog. Remote retrieval, version selection, and update tracking are deferred to a follow-up script task in the roadmap.
 
 ## Repository layout
 
 - `agents/codex/` — Codex-native custom agent definitions.
 - `skills/` — reusable skill folders, each with a `SKILL.md` entry point and any supporting templates.
+- `.agents/skills/install-assets/` — repo-local maintainer skill for copying selected assets from this checkout.
 - `docs/architecture.md` — staged agent delivery process, handoffs, iteration loop, and project artifact layout.
 - `docs/milestones.md` — planned next steps and deferred capabilities.
 
