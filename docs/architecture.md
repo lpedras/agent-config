@@ -4,39 +4,46 @@
 
 This document describes the staged agent process intended for small-team and solo development with Codex. Stages have distinct responsibilities and concise handoffs. The process keeps product decisions and acceptance human-reviewable while allowing agents to plan, implement, and verify bounded work.
 
-The flow is a target working method, not an automatic orchestration system. The user manually starts or delegates each stage. Discovery, Architect, Lead Engineer, Code Reviewer, and Implementation Engineer assets are available; the single-prompt trigger remains planned.
+The flow can be started with the `run-delivery-process` skill. The primary Codex thread coordinates the dependent stages through Codex subagents, relays user questions and approvals, and keeps each stage in a fresh context. The process is user-gated, not unattended. Discovery, Architect, Lead Engineer, Code Reviewer, and Implementation Engineer assets are available.
 
 ## Flow
 
 ```mermaid
 flowchart TD
-    S["Approved requirements and feature spec"] --> A["Architect: derive milestones in WBS\nLink milestones to requirements and verification"]
-    A --> L["Lead Engineer: create ordered task list\nDefine scope, links, acceptance criteria, checks"]
+    U["User prompt: project or change idea"] --> DISC["Discovery agent: clarify scope, requirements, NFRs, assumptions, glossary"]
+    DISC --> DG{"User approves requirements and document changes?"}
+    DG -- "No: clarify or revise" --> DISC
+    DG -- "Yes" --> S["Approved requirements and feature spec"]
+    S --> A["Architect: derive milestones in WBS\nLink milestones to requirements and verification"]
+    A --> AG{"Design decisions and WBS approved?"}
+    AG -- "No: revise" --> A
+    AG -- "Yes" --> L["Lead Engineer: create ordered task list\nDefine scope, links, acceptance criteria, checks"]
     L --> G{"Plan ready and approved?"}
     G -- "No: revise" --> L
-    G -- "Yes" --> D["Lead Engineer delegates bounded tasks"]
+    G -- "Yes" --> DELEGATE["Lead Engineer delegates bounded tasks"]
 
-    D --> I["Specialist agent: add or update checks,\nimplement, run checks, fix failures"]
+    DELEGATE --> I["Implementation Engineer: add or update checks,\nimplement, run checks, fix failures"]
     I --> T{"Task criteria pass?"}
     T -- "No: repeat implementation and verification" --> I
     T -- "Blocked or unclear" --> B["Return to Lead Engineer"]
     B --> C{"Requirement or design change needed?"}
-    C -- "Requirements change" --> S
+    C -- "Requirements change" --> DISC
     C -- "Architecture change" --> A
     C -- "No: clarify or re-scope task" --> L
     T -- "Yes" --> V["Lead Engineer integrates work and verifies\ninteractions, regressions, affected requirements"]
 
     V --> Q{"All affected criteria pass\nand impacts are assessed?"}
-    Q -- "No: assign fixes" --> D
+    Q -- "No: assign fixes" --> DELEGATE
     Q -- "Yes" --> R["Code Reviewer checks integrated diff\nagainst spec, tasks, and evidence"]
     R --> F{"Blocking findings?"}
-    F -- "Yes: fix, verify, review again" --> D
+    F -- "Yes: fix, verify, review again" --> DELEGATE
     F -- "No" --> K["Converge documents: update baselines\nand current architecture where needed"]
     K --> P["Lead Engineer creates PR with summary,\naffected requirements, verification proof"]
     P --> H["Human reviews PR and decides whether to merge"]
-    H --> HR{"Changes requested?"}
-    HR -- "Yes: route through Lead Engineer" --> D
-    HR -- "No" --> E["Accepted and merged"]
+    H --> HR{"Human decision"}
+    HR -- "Changes requested" --> DELEGATE
+    HR -- "Approve and merge" --> E["Accepted and merged"]
+    HR -- "Decline or defer" --> X["Workflow paused or closed"]
 ```
 
 ## Stage responsibilities and handoffs
@@ -45,8 +52,8 @@ Handoffs should point to the source artifact and summarize only decisions, open 
 
 | Stage | Input | Output | Handoff gate |
 |---|---|---|---|
-| Discovery | User idea and target project context | Approved feature spec, including scope, requirements, assumptions, agreed open items, and glossary updates | User agrees that scope and requirements are clear enough to plan. Blocking items are resolved; deferred items are explicitly accepted. |
-| Architect | Approved feature spec and system/component baselines | High-level WBS milestones, requirement links, verification approach, risks, dependencies, and ADRs when warranted | Each in-scope requirement is addressed by a milestone or explicitly recorded disposition. Significant design decisions are reviewed. |
+| Discovery | User idea and target project context | Approved feature spec, including scope, requirements, assumptions, agreed open items, and glossary updates | User approves the shared understanding and proposed document changes. Blocking items are resolved; deferred items are explicitly accepted. |
+| Architect | Approved feature spec and system/component baselines | High-level WBS milestones, requirement links, verification approach, risks, dependencies, and ADRs when warranted | Each in-scope requirement is addressed by a milestone or explicitly recorded disposition. User approves significant design decisions and the WBS. |
 | Lead Engineer planning | Approved spec, WBS, and relevant ADRs | Ordered, incremental task list with bounded scope, requirement links, acceptance criteria, dependencies, and checks | Plan is feasible, tasks are independently verifiable where practical, and user approves before implementation. A separate plan review is conditional on risk or complexity. |
 | Implementation Engineer | One approved task and links to relevant requirements, plan, glossary, and project instructions | Code and automated checks, plus concise results and blockers | Required baseline checks pass before work starts; task criteria and all applicable final build, lint, and test checks pass before handoff. A failed baseline prevents starting; an unresolved final failure blocks completion. |
 | Lead Engineer integration | Completed specialist changes | Integrated change and verification of interactions, regressions, and affected requirements | All affected criteria pass; changes to other requirements are assessed, with no unresolved unintended impact. |

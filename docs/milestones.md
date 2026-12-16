@@ -9,7 +9,7 @@ This is the working roadmap for the repository. Releases are versioned as whole-
   - [x] Lead Engineer agent and task-planning/delegation skill with a concise plan template.
   - [x] Code Reviewer agent and review skill.
   - [x] A generic Implementation Engineer agent with reusable BDD, TDD, and task implementation/verification skills; it can handle coherent end-to-end slices across layers.
-- [ ] Add a single-prompt workflow trigger that runs the stages seamlessly while pausing for the agreed human decisions and handoffs.
+- [x] Add a single-prompt delivery entry skill that coordinates the stages with Codex subagents and pauses at the agreed human decisions and handoffs.
 - [ ] Use the complete staged process on a real project or meaningful change; refine its handoffs and safeguards from observed use.
 
 ## First usable slice

@@ -26,10 +26,11 @@ This repository is the source of truth. It is not itself a global Codex configur
 - **Implementation workflow skill** — defines clean-baseline, domain-language, and final verification gates.
 - **Behavior-driven development skill** — turns approved acceptance criteria into concrete, traceable behavior examples.
 - **Test-driven development skill** — guides a focused red-green-refactor loop and passing final checks.
+- **Delivery process skill** — starts the full staged process from one prompt, delegates each stage to a fresh Codex subagent context, and relays explicit human approvals.
 
 ## Delivery process
 
-The intended staged process and handoff contracts are documented in [docs/architecture.md](docs/architecture.md). Discovery, Architect, Lead Engineer, Code Reviewer, and Implementation Engineer assets are available.
+The intended staged process and handoff contracts are documented in [docs/architecture.md](docs/architecture.md). The [delivery process skill](skills/run-delivery-process/SKILL.md) coordinates the Discovery, Architect, Lead Engineer, Implementation Engineer, and Code Reviewer agents through Codex subagents.
 
 The repository does not yet include an installer. The near-term roadmap includes a repo-local skill for copying selected assets from a chosen release into Codex's global locations. A general CLI or MCP service is deferred until the manual process proves limiting.
 
