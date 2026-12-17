@@ -4,7 +4,7 @@ This is the working roadmap for the repository. Releases are versioned as whole-
 
 ## Next workflow assets
 
-- [ ] Create the stage agents and skills needed for the agreed delivery process:
+- [x] Create the stage agents and skills needed for the agreed delivery process:
   - [x] Architect agent and architecture-planning skill with a concise WBS handoff.
   - [x] Lead Engineer agent and task-planning/delegation skill with a concise plan template.
   - [x] Code Reviewer agent and review skill.
@@ -16,10 +16,10 @@ This is the working roadmap for the repository. Releases are versioned as whole-
 - [x] Add maintainer guidance and a concise repository overview.
 - [x] Add the initial Codex Discovery agent and requirements-discovery skill.
 - [x] Standardize discovery handoffs with a template and system/component requirements traceability guidance.
-- [ ] Create a repo-local install skill that copies selected assets from a chosen repository tag into Codex's global locations.
-  - Inspect the destination before copying.
-  - Do not overwrite existing files unless the user explicitly chooses to.
+- [x] Create a repo-local install skill that copies selected assets from this checkout into Codex user-wide or project-local locations.
+  - Inspect destinations before copying and ask before overwriting existing assets.
   - Keep the skill outside the installable asset catalog.
+- [ ] Add a small install script for selecting or pinning a repository version and detecting the installed source version; inspect local changes and ask before replacing modified assets during updates.
 
 ## Validate assets in another repository
 
@@ -42,7 +42,7 @@ This is the working roadmap for the repository. Releases are versioned as whole-
 ## Improve installation when needed
 
 - [ ] Consider making the installer skill globally available so any Codex session can install or update assets from this repository.
-- [ ] If manual copying becomes limiting, design a small CLI to inspect available assets, show an install/update plan, install selected assets, and detect local changes to installed files.
+- [ ] If the install script and skill become limiting, design a small CLI to inspect available assets, show an install/update plan, install selected assets, and detect local changes to installed files.
 - [ ] Preserve the source release and installed-file state so the CLI can show local edits before an update; require explicit user choice before overwriting them.
 - [ ] Consider an MCP interface only if agents need a useful interface to the CLI.
 
