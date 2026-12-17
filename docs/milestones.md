@@ -9,10 +9,9 @@ This is the working roadmap for the repository. Releases are versioned as whole-
   - [x] Lead Engineer agent and task-planning/delegation skill with a concise plan template.
   - [x] Code Reviewer agent and review skill.
   - [x] A generic Implementation Engineer agent with reusable BDD, TDD, and task implementation/verification skills; it can handle coherent end-to-end slices across layers.
-- [ ] Add a single-prompt workflow trigger that runs the stages seamlessly while pausing for the agreed human decisions and handoffs.
-- [ ] Use the complete staged process on a real project or meaningful change; refine its handoffs and safeguards from observed use.
+- [x] Add a single-prompt delivery entry skill that coordinates the stages with Codex subagents and pauses at the agreed human decisions and handoffs.
 
-## First usable slice
+## Install for use in another repository
 
 - [x] Add maintainer guidance and a concise repository overview.
 - [x] Add the initial Codex Discovery agent and requirements-discovery skill.
@@ -21,7 +20,12 @@ This is the working roadmap for the repository. Releases are versioned as whole-
   - Inspect the destination before copying.
   - Do not overwrite existing files unless the user explicitly chooses to.
   - Keep the skill outside the installable asset catalog.
+
+## Validate assets in another repository
+
 - [ ] Use the Discovery assets on a real project or meaningful change and record where the questions, requirements review, glossary process, or handoff need improvement.
+- [ ] Manually exercise the Architect, Lead Engineer, Implementation Engineer, and Code Reviewer agents on that project or change, one role at a time; note where each role or handoff needs clarification before running the full workflow.
+- [ ] Use the complete staged process on a real project or meaningful change; refine its handoffs and safeguards from observed use.
 
 ## Improve quality from real use
 
